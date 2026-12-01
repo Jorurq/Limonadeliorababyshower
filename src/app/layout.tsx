@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Great_Vibes, Cormorant_Garamond } from "next/font/google";
+import { Great_Vibes, Cormorant_Garamond, Yesteryear } from "next/font/google";
 import "./globals.css";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 
@@ -16,6 +16,14 @@ const serifFont = Cormorant_Garamond({
   weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-serif",
+  display: "swap",
+});
+
+// Tipografía caligráfica retro vintage (etiquetas: lista de regalos, toca el sobre)
+const caligrafiaFont = Yesteryear({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-caligrafia",
   display: "swap",
 });
 
@@ -48,7 +56,7 @@ export default function RootLayout({
   return (
     <html lang="es" suppressHydrationWarning>
       <body
-        className={`${scriptFont.variable} ${serifFont.variable} antialiased bg-background text-foreground`}
+        className={`${scriptFont.variable} ${serifFont.variable} ${caligrafiaFont.variable} antialiased bg-background text-foreground`}
       >
         {children}
         <SonnerToaster position="top-center" richColors />
