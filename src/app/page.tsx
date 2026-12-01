@@ -56,7 +56,7 @@ function CountdownBadge({
 }) {
   return (
     <div className="flex w-[23.5%] flex-col items-center">
-      <div className="[container-type:inline-size] relative w-full">
+      <div className="[container-type:inline-size] relative w-full scale-[1.02]">
         <Image
           src="/img/marco-cuenta.png"
           alt=""
@@ -67,15 +67,15 @@ function CountdownBadge({
           className="h-auto w-full drop-shadow-[0_6px_12px_rgba(122,77,11,0.22)]"
         />
         <span
-          className="absolute -translate-x-1/2 -translate-y-1/2 font-serif2 font-bold leading-none text-[#32326A]"
-          style={{ left: "52.8%", top: "51.6%", fontSize: "32.5cqw" }}
+          className="absolute -translate-x-1/2 -translate-y-1/2 font-caligrafia leading-none text-[#32326A]"
+          style={{ left: "52.8%", top: "51.6%", fontSize: "34cqw" }}
         >
           {value}
         </span>
       </div>
       <span
-        className={`smallcaps mt-1 font-semibold text-[#a97891] ${
-          sm ? "lg:text-[7px] xl:text-[8px]" : "text-[8px] lg:text-[9px]"
+        className={`font-caligrafia mt-1 text-[#a97891] ${
+          sm ? "lg:text-[11px] xl:text-[12px]" : "text-[12px]"
         }`}
       >
         {label}
@@ -143,18 +143,18 @@ function StandInfo({
             />
           </motion.span>
         </a>
-        {/* Flecha "Abonos": señala la caja del documento y salta para llamar la atención */}
+        {/* Letrero "Abonos": señala la caja del documento y salta para llamar la atención */}
         <motion.span
           aria-hidden
-          className="pointer-events-none absolute left-[79%] top-[71%] z-10 block w-[30%]"
+          className="pointer-events-none absolute left-[79%] top-[71%] z-10 block w-[34%]"
           animate={{ x: [0, -10, 0] }}
           transition={{ duration: 1.3, repeat: Infinity, ease: "easeInOut" }}
         >
           <Image
-            src="/img/flecha-abonos.png"
+            src="/img/letrero-abonos.png"
             alt=""
-            width={900}
-            height={448}
+            width={800}
+            height={397}
             className="w-full drop-shadow-[0_8px_14px_rgba(122,77,11,0.22)]"
           />
         </motion.span>
@@ -190,7 +190,7 @@ export default function Home() {
         <div
           className={`relative flex w-fit flex-col items-center transition-transform duration-700 ease-out ${
             open
-              ? "delay-300 lg:-translate-x-[250px] xl:-translate-x-[294px]"
+              ? "delay-300 lg:-translate-x-[250px] xl:-translate-x-[294px] xl:translate-y-[12px]"
               : ""
           }`}
         >
@@ -433,7 +433,7 @@ export default function Home() {
             />
           </div>
 
-          {/* Caja de limones: abre la lista de regalos (enlace externo) */}
+          {/* Caja de regalos: abre la lista de regalos (enlace externo) */}
           <a
             href="https://www.listful.com/babyshowerlv/list/baby-shower-liora-f6410dd6"
             target="_blank"
@@ -441,9 +441,29 @@ export default function Home() {
             aria-label="Abrir la lista de regalos de Liora (enlace externo)"
             className="group mt-8 flex w-fit flex-col items-center gap-1.5 focus-visible:outline-none"
           >
-            <span className="smallcaps font-serif2 text-[13px] font-semibold tracking-[0.32em] text-[#a97891]">
-              Listas de regalo
-            </span>
+            <div className="relative">
+              {/* Banner de limones detrás del título: la etiqueta vacía del
+                  arte enmarca el texto (centro de la etiqueta ≈ 61.75% del
+                  ancho). Oscila y flota en bucle para llamar la atención. */}
+              <motion.span
+                aria-hidden
+                className="pointer-events-none absolute left-[calc(50%-138px)] top-[-46px] z-0 block w-[224px]"
+                animate={{ rotate: [-1.6, 1.6, -1.6], y: [0, -4, 0] }}
+                transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <Image
+                  src="/img/banner-lista.png"
+                  alt=""
+                  width={1219}
+                  height={608}
+                  unoptimized
+                  className="h-auto w-full drop-shadow-[0_6px_10px_rgba(122,77,11,0.16)]"
+                />
+              </motion.span>
+              <span className="relative z-10 font-caligrafia text-[22px] leading-tight text-[#6e3b47]">
+                Listas de regalo
+              </span>
+            </div>
             <motion.span
               className="block"
               whileHover={{ scale: 1.06, rotate: -2 }}
@@ -451,12 +471,12 @@ export default function Home() {
               transition={{ type: "spring", stiffness: 320, damping: 14 }}
             >
               <Image
-                src="/img/cesta-limones.png"
+                src="/img/caja-lista.png"
                 alt=""
                 aria-hidden
-                width={760}
-                height={588}
-                className="w-[185px] drop-shadow-[0_10px_18px_rgba(122,77,11,0.28)]"
+                width={700}
+                height={793}
+                className="w-[185px] xl:w-[130px] drop-shadow-[0_10px_18px_rgba(122,77,11,0.28)]"
               />
             </motion.span>
           </a>
@@ -467,11 +487,32 @@ export default function Home() {
         </div>
 
         <p
-          className={`${open ? "invisible lg:visible " : ""}text-shadow-soft smallcaps mt-6 font-serif2 text-[15px] tracking-[0.22em] text-[#8a5a2b]`}
+          className={`${open ? "invisible lg:visible " : ""}font-caligrafia mt-6 text-[24px] leading-tight text-[#6e3b47]`}
         >
           {open ? "Toca de nuevo para cerrarlo" : "Toca el sobre para abrirlo"}
         </p>
       </section>
+
+      {/* Crédito discreto de la creadora: fijo en la esquina inferior
+          izquierda de la página, pequeño y translúcido para que no compita
+          con la invitación; pointer-events-none para no bloquear nada. */}
+      <div
+        aria-label="Creado por Invita Oriente — Creaciones digitales, cumpleaños y eventos"
+        className="pointer-events-none fixed bottom-2 left-3 z-30 flex items-center gap-2 opacity-60"
+      >
+        <span className="font-serif2 text-[11px] italic tracking-wide text-[#6e3b47]">
+          creado por:
+        </span>
+        <Image
+          src="/img/logo-invitaoriente.png"
+          alt=""
+          aria-hidden
+          width={993}
+          height={312}
+          unoptimized
+          className="h-6 w-auto sm:h-7"
+        />
+      </div>
 
     </main>
   );
