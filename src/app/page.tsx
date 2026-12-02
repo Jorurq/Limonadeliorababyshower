@@ -441,29 +441,25 @@ export default function Home() {
             aria-label="Abrir la lista de regalos de Liora (enlace externo)"
             className="group mt-8 flex w-fit flex-col items-center gap-1.5 focus-visible:outline-none"
           >
-            <div className="relative">
-              {/* Banner de limones detrás del título: la etiqueta vacía del
-                  arte enmarca el texto (centro de la etiqueta ≈ 61.75% del
-                  ancho). Oscila y flota en bucle para llamar la atención. */}
-              <motion.span
-                aria-hidden
-                className="pointer-events-none absolute left-[calc(50%-138px)] top-[-46px] z-0 block w-[224px]"
-                animate={{ rotate: [-1.6, 1.6, -1.6], y: [0, -4, 0] }}
-                transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <Image
-                  src="/img/banner-lista.png"
-                  alt=""
-                  width={1219}
-                  height={608}
-                  unoptimized
-                  className="h-auto w-full drop-shadow-[0_6px_10px_rgba(122,77,11,0.16)]"
-                />
-              </motion.span>
-              <span className="relative z-10 font-caligrafia text-[22px] leading-tight text-[#6e3b47]">
-                Listas de regalo
-              </span>
-            </div>
+            {/* Título animado: cada letra flota en ola (desfase progresivo)
+                para llamar la atención sin distraer del estilo vintage. */}
+            <span className="font-caligrafia text-[22px] leading-tight text-[#6e3b47]">
+              {"Listas de regalo".split("").map((letra, i) => (
+                <motion.span
+                  key={`${letra}-${i}`}
+                  className="inline-block"
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{
+                    duration: 1.8,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: i * 0.09,
+                  }}
+                >
+                  {letra === " " ? "\u00A0" : letra}
+                </motion.span>
+              ))}
+            </span>
             <motion.span
               className="block"
               whileHover={{ scale: 1.06, rotate: -2 }}
