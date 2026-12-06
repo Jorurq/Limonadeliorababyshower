@@ -1,0 +1,27 @@
+{
+ "cambios": [
+  "next.config.ts",
+  "src/app/globals.css",
+  "src/app/layout.tsx",
+  "src/app/page.tsx",
+  "src/components/ui/context-menu.tsx",
+  "src/components/ui/hover-card.tsx"
+ ],
+ "nuevos": [
+  "public/img/banner-lista.png",
+  "public/img/caja-lista.png",
+  "public/img/letrero-abonos.png",
+  "public/img/logo-invitaoriente.png",
+  "scripts/prep_banner.py",
+  "scripts/prep_logo.py",
+  "scripts/process_caja_lista.py",
+  "scripts/process_letrero.py",
+  "scripts/zoom_banner_contador.py",
+  "scripts/zoom_logo.py",
+  "scripts/zoom_logo_derecha.py"
+ ],
+ "borrados": [
+  "public/img/cesta-limones.png",
+  "public/img/flecha-abonos.png"
+ ]
+}
