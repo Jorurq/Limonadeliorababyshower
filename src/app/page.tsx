@@ -433,49 +433,88 @@ export default function Home() {
             />
           </div>
 
-          {/* Caja de regalos: abre la lista de regalos (enlace externo) */}
-          <a
-            href="https://www.listful.com/babyshowerlv/list/baby-shower-liora-f6410dd6"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Abrir la lista de regalos de Liora (enlace externo)"
-            className="group mt-8 flex w-fit flex-col items-center gap-1.5 focus-visible:outline-none"
-          >
-            {/* Título animado: cada letra flota en ola (desfase progresivo)
-                para llamar la atención sin distraer del estilo vintage. */}
-            <span className="font-caligrafia text-[22px] leading-tight text-[#6e3b47]">
-              {"Listas de regalo".split("").map((letra, i) => (
-                <motion.span
-                  key={`${letra}-${i}`}
-                  className="inline-block"
-                  animate={{ y: [0, -4, 0] }}
-                  transition={{
-                    duration: 1.8,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                    delay: i * 0.09,
-                  }}
-                >
-                  {letra === " " ? "\u00A0" : letra}
-                </motion.span>
-              ))}
-            </span>
-            <motion.span
-              className="block"
-              whileHover={{ scale: 1.06, rotate: -2 }}
-              whileTap={{ scale: 0.92, rotate: 1 }}
-              transition={{ type: "spring", stiffness: 320, damping: 14 }}
+          {/* Botones lado a lado: lista de regalos + ubicación del salón */}
+          <div className="mt-8 flex items-end justify-center gap-2.5">
+            {/* Caja de regalos: abre la lista de regalos (enlace externo) */}
+            <a
+              href="https://www.listful.com/babyshowerlv/list/baby-shower-liora-f6410dd6"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir la lista de regalos de Liora (enlace externo)"
+              className="group flex w-fit flex-col items-center gap-1.5 focus-visible:outline-none"
             >
-              <Image
-                src="/img/caja-lista.png"
-                alt=""
-                aria-hidden
-                width={700}
-                height={793}
-                className="w-[185px] xl:w-[130px] drop-shadow-[0_10px_18px_rgba(122,77,11,0.28)]"
-              />
-            </motion.span>
-          </a>
+              {/* Título animado: cada letra flota en ola (desfase progresivo)
+                  para llamar la atención sin distraer del estilo vintage. */}
+              <span className="font-caligrafia text-[22px] leading-tight text-[#6e3b47]">
+                {"Listas de regalo".split("").map((letra, i) => (
+                  <motion.span
+                    key={`${letra}-${i}`}
+                    className="inline-block"
+                    animate={{ y: [0, -4, 0] }}
+                    transition={{
+                      duration: 1.8,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: i * 0.09,
+                    }}
+                  >
+                    {letra === " " ? "\u00A0" : letra}
+                  </motion.span>
+                ))}
+              </span>
+              <motion.span
+                className="block"
+                whileHover={{ scale: 1.06, rotate: -2 }}
+                whileTap={{ scale: 0.92, rotate: 1 }}
+                transition={{ type: "spring", stiffness: 320, damping: 14 }}
+              >
+                <Image
+                  src="/img/caja-lista.png"
+                  alt=""
+                  aria-hidden
+                  width={700}
+                  height={793}
+                  className="w-[185px] xl:w-[130px] drop-shadow-[0_10px_18px_rgba(122,77,11,0.28)]"
+                />
+              </motion.span>
+            </a>
+
+            {/* Pin de ubicación: salta y al pasar el cursor muestra el salón
+                y la hora; al tocar abre Google Maps (enlace externo). */}
+            <a
+              href="https://maps.app.goo.gl/Nb9ZfN7Y5V13pWHWA?g_st=ic"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Ver la ubicación del baby shower en Google Maps (enlace externo)"
+              className="group relative flex w-fit flex-col items-center focus-visible:outline-none"
+            >
+              {/* Globito con la dirección y la hora (solo al pasar el cursor) */}
+              <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 w-44 -translate-x-1/2 rounded-xl border border-[#F0A2C0] bg-[#FFFAF2] px-3 py-2 text-center font-serif2 text-[11px] leading-snug text-[#6e3b47] opacity-0 shadow-[0_10px_20px_rgba(122,77,11,0.22)] transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                Ubi: Escanilla 1035 salón Gourmet torre B
+                <br />
+                Hora: 17:00
+              </span>
+              <motion.span
+                className="block"
+                animate={{ y: [0, -7, 0] }}
+                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                whileHover={{ scale: 1.08, rotate: -2 }}
+                whileTap={{ scale: 0.92, rotate: 1 }}
+              >
+                <Image
+                  src="/img/ubicacion.png"
+                  alt=""
+                  aria-hidden
+                  width={748}
+                  height={911}
+                  className="w-[60px] xl:w-[52px] drop-shadow-[0_10px_18px_rgba(122,77,11,0.28)]"
+                />
+              </motion.span>
+              <span className="font-caligrafia absolute left-1/2 top-full mt-1 -translate-x-1/2 text-[22px] leading-tight text-[#6e3b47]">
+                Ubicación
+              </span>
+            </a>
+          </div>
               </div>
             </motion.div>
           )}
@@ -483,7 +522,7 @@ export default function Home() {
         </div>
 
         <p
-          className={`${open ? "invisible lg:visible " : ""}font-caligrafia mt-6 text-[24px] leading-tight text-[#6e3b47]`}
+          className={`${open ? "invisible lg:visible " : ""}font-caligrafia mt-6 lg:mt-12 text-[24px] leading-tight text-[#6e3b47]`}
         >
           {open ? "Toca de nuevo para cerrarlo" : "Toca el sobre para abrirlo"}
         </p>
