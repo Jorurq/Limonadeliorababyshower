@@ -168,6 +168,73 @@ function StandInfo({
           <CountdownBadge value={minutes} label="Min" sm={sm} />
           <CountdownBadge value={seconds} label="Seg" sm={sm} />
         </div>
+        {/* Cuadro con ubicación y hora: imagen con el texto ya integrado
+            (cuadro-ubicacion.png, limones + flor azahar a la izquierda).
+            Ampliado (35% -> 44%) y subido (top 40% -> 36%) para que el
+            texto se lea mejor, sin cubrir el toldo ni los vasos del puesto.
+            Además es un BOTÓN: abre Google Maps, la misma dirección que el
+            pin de ubicación de la carta. */}
+        <a
+          href="https://maps.app.goo.gl/Nb9ZfN7Y5V13pWHWA?g_st=ic"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ver la ubicación del baby shower en Google Maps (enlace externo)"
+          className="pointer-events-auto absolute left-[47%] top-[36%] z-20 w-[44%] -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none"
+        >
+          <motion.span
+            className="block"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 320, damping: 16 }}
+          >
+            <Image
+              src="/img/cuadro-ubicacion.png"
+              alt="Ubicación: Escanilla 1035, salón Gourmet torre B. Hora: 17:00"
+              width={900}
+              height={535}
+              className="h-auto w-full drop-shadow-[0_10px_16px_rgba(122,77,11,0.22)]"
+            />
+          </motion.span>
+        </a>
+        {/* Pin de ubicación + palabra: botón que abre Google Maps (misma
+            dirección que llevaba el pin de la carta). La palabra va justo
+            DEBAJO del cuadro de texto y ENCIMA del pin; el pin queda entre
+            las jarras y el mostrador, un poco más arriba del mostrador.
+            Palabra y pin saltan juntos (por eso la palabra vive dentro del
+            span animado) y el salto es de 5px para no rozar el cuadro
+            (el marco sólido del cuadro termina antes: su borde inferior
+            tiene sombra suave integrada). */}
+        <a
+          href="https://maps.app.goo.gl/Nb9ZfN7Y5V13pWHWA?g_st=ic"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ver la ubicación del baby shower en Google Maps (enlace externo)"
+          className="pointer-events-auto absolute left-[47%] top-[55.5%] z-20 w-[13%] -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none"
+        >
+          <motion.span
+            className="relative block"
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            whileHover={{ scale: 1.08, rotate: -2 }}
+            whileTap={{ scale: 0.92, rotate: 1 }}
+          >
+            <span
+              className={`font-caligrafia absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap leading-tight text-[#6e3b47] ${
+                sm ? "text-[13px] xl:text-[15px]" : "text-[17px]"
+              }`}
+            >
+              Ubicación
+            </span>
+            <Image
+              src="/img/ubicacion.png"
+              alt=""
+              aria-hidden
+              width={748}
+              height={911}
+              className="w-full drop-shadow-[0_10px_18px_rgba(122,77,11,0.28)]"
+            />
+          </motion.span>
+        </a>
       </div>
     </div>
   );
@@ -323,24 +390,25 @@ export default function Home() {
           </AnimatePresence>
         </button>
 
-        {/* Puesto de limonada en móvil: bloque grande y legible debajo del sobre.
-            El mb-[26px] compensa el -mt de la carta para que la cubra apenas. */}
+        {/* Puesto de limonada en móvil: bloque grande y legible DEBAJO de la carta
+            (order-last lo manda después de la carta, que queda justo tras el sobre).
+            El mt-12 deja aire para la etiqueta "Ubicación" que cuelga del botón. */}
         {open && (
-          <div id="puesto-movil" className="mb-[26px] mt-5 flex w-full justify-center lg:hidden">
-            <StandInfo className="w-[min(74vw,330px)]" />
+          <div id="puesto-movil" className="order-last mt-12 flex w-full justify-center lg:hidden">
+            <StandInfo className="w-[min(86vw,380px)]" />
           </div>
         )}
 
         {/* ---------- Idea #2 · La carta ----------
             Alineada a la DERECHA del sobre y tocando su esquina inferior derecha:
-            en móvil queda debajo, pegada al borde derecho y asomando un poco más
-            allá del sobre; en escritorio cuelga del borde derecho del sobre,
+            en móvil queda justo debajo del sobre (antes del puesto de limonada);
+            en escritorio cuelga del borde derecho del sobre,
             apoyada en su misma base. */}
         <AnimatePresence>
           {open && (
             <motion.div
               id="carta"
-              className="relative z-20 order-last -mt-[26px] w-[min(68vw,270px)] lg:absolute lg:top-auto lg:bottom-0 lg:left-full lg:right-auto lg:-ml-[36px] lg:mr-0 lg:w-[260px] xl:w-[300px]"
+              className="relative z-20 mt-5 w-[min(68vw,270px)] lg:absolute lg:-mt-[26px] lg:top-auto lg:bottom-0 lg:left-full lg:right-auto lg:-ml-[36px] lg:mr-0 lg:w-[260px] xl:w-[300px]"
               initial={{ opacity: 0, y: 56, scale: 0.97 }}
               animate={{
                 opacity: 1,
@@ -433,7 +501,9 @@ export default function Home() {
             />
           </div>
 
-          {/* Botones lado a lado: lista de regalos + ubicación del salón */}
+          {/* Botón de la lista de regalos. El pin de "Ubicación" se movió
+              al centro del puesto de limonada (justo debajo del cuadro con
+              el salón y la hora). */}
           <div className="mt-8 flex items-end justify-center gap-2.5">
             {/* Caja de regalos: abre la lista de regalos (enlace externo) */}
             <a
@@ -479,42 +549,7 @@ export default function Home() {
               </motion.span>
             </a>
 
-            {/* Pin de ubicación: salta y al pasar el cursor muestra el salón
-                y la hora; al tocar abre Google Maps (enlace externo). */}
-            <a
-              href="https://maps.app.goo.gl/Nb9ZfN7Y5V13pWHWA?g_st=ic"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Ver la ubicación del baby shower en Google Maps (enlace externo)"
-              className="group relative flex w-fit flex-col items-center focus-visible:outline-none"
-            >
-              {/* Globito con la dirección y la hora (solo al pasar el cursor) */}
-              <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 w-44 -translate-x-1/2 rounded-xl border border-[#F0A2C0] bg-[#FFFAF2] px-3 py-2 text-center font-serif2 text-[11px] leading-snug text-[#6e3b47] opacity-0 shadow-[0_10px_20px_rgba(122,77,11,0.22)] transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-                Ubi: Escanilla 1035 salón Gourmet torre B
-                <br />
-                Hora: 17:00
-              </span>
-              <motion.span
-                className="block"
-                animate={{ y: [0, -7, 0] }}
-                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-                whileHover={{ scale: 1.08, rotate: -2 }}
-                whileTap={{ scale: 0.92, rotate: 1 }}
-              >
-                <Image
-                  src="/img/ubicacion.png"
-                  alt=""
-                  aria-hidden
-                  width={748}
-                  height={911}
-                  className="w-[60px] xl:w-[52px] drop-shadow-[0_10px_18px_rgba(122,77,11,0.28)]"
-                />
-              </motion.span>
-              <span className="font-caligrafia absolute left-1/2 top-full mt-1 -translate-x-1/2 text-[22px] leading-tight text-[#6e3b47]">
-                Ubicación
-              </span>
-            </a>
-          </div>
+            </div>
               </div>
             </motion.div>
           )}
