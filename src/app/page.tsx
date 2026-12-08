@@ -428,21 +428,25 @@ function StandInfo({ className = "" }: { className?: string }) {
   );
 }
 
-/* Piezas de la decoración flotante: cada una con su posición (clases
-   literales para que el JIT de Tailwind las compile), tamaño por vista,
-   tipo de animación (spin = giro continuo, bounce = saltito, sway =
-   mecerse) y duración/desfase para que no vayan sincronizadas. */
+/* Piezas de la decoración flotante: rodajas de limón amarillas y rosas
+   GIRANDO alrededor de toda la página. Cada una con su posición (clases
+   literales para que el JIT de Tailwind las compile), tamaño variado —
+   algunas GRANDES y otras pequeñas para dar dinamismo — la dirección del
+   giro (horaria/antihoraria), la duración y un desfase para que no vayan
+   sincronizadas. Alternan rosa/amarilla y lado izquierdo/derecho en dos
+   columnas para que nunca se repitan dos iguales seguidas. */
 const PIEZAS_DECOR = [
-  { src: "/img/rodaja-limon.png", w: 536, h: 536, clase: "left-[2%] top-[3%] w-[50px] lg:w-[72px]", tipo: "spin", dir: 1, dur: 12, delay: 0 },
-  { src: "/img/rodaja-rosa.png", w: 571, h: 571, clase: "right-[3%] top-[6.5%] w-[44px] lg:w-[64px]", tipo: "spin", dir: -1, dur: 14, delay: 0.8 },
-  { src: "/img/flores-rosa.png", w: 596, h: 699, clase: "right-[2%] top-[26%] w-[54px] lg:w-[80px]", tipo: "bounce", dur: 1.35, delay: 0.2 },
-  { src: "/img/vaso-limonada.png", w: 468, h: 866, clase: "left-[1.5%] top-[38%] w-[38px] lg:w-[56px]", tipo: "bounce", dur: 1.25, delay: 0.5 },
-  { src: "/img/rodaja-rosa.png", w: 571, h: 571, clase: "left-[2%] top-[48%] w-[40px] lg:w-[58px]", tipo: "spin", dir: 1, dur: 13, delay: 0.4 },
-  { src: "/img/limones.png", w: 436, h: 317, clase: "right-[2.5%] top-[55%] w-[62px] lg:w-[92px]", tipo: "sway", dur: 2.4, delay: 0.3 },
-  { src: "/img/rodaja-limon.png", w: 536, h: 536, clase: "right-[2%] top-[64%] w-[46px] lg:w-[66px]", tipo: "spin", dir: -1, dur: 11.5, delay: 1.1 },
-  { src: "/img/flores-rosa.png", w: 596, h: 699, clase: "left-[2.5%] top-[74%] w-[46px] lg:w-[70px]", tipo: "bounce", dur: 1.5, delay: 0.7 },
-  { src: "/img/rodaja-rosa.png", w: 571, h: 571, clase: "right-[3%] top-[84%] w-[38px] lg:w-[56px]", tipo: "spin", dir: 1, dur: 12.5, delay: 0.6 },
-  { src: "/img/vaso-limonada.png", w: 468, h: 866, clase: "right-[2%] top-[92%] w-[34px] lg:w-[50px]", tipo: "bounce", dur: 1.4, delay: 0.15 },
+  { src: "/img/rodaja-rosa.png",  w: 571, h: 571, clase: "left-[2%] top-[2.5%] w-[64px] lg:w-[96px]",   dir: 1,  dur: 12,   delay: 0 },
+  { src: "/img/rodaja-limon.png", w: 536, h: 536, clase: "right-[2.5%] top-[7%] w-[34px] lg:w-[50px]",  dir: -1, dur: 14,   delay: 0.8 },
+  { src: "/img/rodaja-limon.png", w: 536, h: 536, clase: "left-[1.5%] top-[18%] w-[36px] lg:w-[54px]",  dir: 1,  dur: 11,   delay: 0.4 },
+  { src: "/img/rodaja-rosa.png",  w: 571, h: 571, clase: "right-[2%] top-[27%] w-[58px] lg:w-[86px]",   dir: -1, dur: 13,   delay: 1.1 },
+  { src: "/img/rodaja-rosa.png",  w: 571, h: 571, clase: "left-[2.5%] top-[37%] w-[42px] lg:w-[62px]",  dir: 1,  dur: 12.5, delay: 0.6 },
+  { src: "/img/rodaja-limon.png", w: 536, h: 536, clase: "right-[3%] top-[46%] w-[46px] lg:w-[68px]",   dir: 1,  dur: 14.5, delay: 0.2 },
+  { src: "/img/rodaja-limon.png", w: 536, h: 536, clase: "left-[2%] top-[55%] w-[60px] lg:w-[90px]",    dir: -1, dur: 11.5, delay: 0.9 },
+  { src: "/img/rodaja-rosa.png",  w: 571, h: 571, clase: "right-[1.5%] top-[65%] w-[36px] lg:w-[54px]", dir: 1,  dur: 12,   delay: 1.3 },
+  { src: "/img/rodaja-rosa.png",  w: 571, h: 571, clase: "left-[3%] top-[75%] w-[34px] lg:w-[52px]",    dir: -1, dur: 13.5, delay: 0.5 },
+  { src: "/img/rodaja-limon.png", w: 536, h: 536, clase: "right-[2.5%] top-[85%] w-[62px] lg:w-[92px]", dir: 1,  dur: 14,   delay: 0.7 },
+  { src: "/img/rodaja-limon.png", w: 536, h: 536, clase: "left-[2%] top-[93%] w-[46px] lg:w-[68px]",    dir: -1, dur: 11,   delay: 1.5 },
 ];
 
 function PiezaDecor({ p, i }: { p: (typeof PIEZAS_DECOR)[number]; i: number }) {
@@ -453,22 +457,12 @@ function PiezaDecor({ p, i }: { p: (typeof PIEZAS_DECOR)[number]; i: number }) {
       animate={{ opacity: 0.95, scale: 1 }}
       transition={{ duration: 0.5, ease: "easeOut", delay: 0.12 * i }}
     >
+      {/* Giro continuo: linear para velocidad constante, cada rodaja con su
+          dirección y su desfase para que no vayan al unísono. */}
       <motion.span
         className="block"
-        animate={
-          p.tipo === "spin"
-            ? { rotate: p.dir === -1 ? -360 : 360 }
-            : p.tipo === "bounce"
-              ? { y: [0, -8, 0] }
-              : { rotate: [-6, 6, -6] }
-        }
-        transition={
-          p.tipo === "spin"
-            ? { duration: p.dur, repeat: Infinity, ease: "linear", delay: p.delay }
-            : p.tipo === "bounce"
-              ? { duration: p.dur, repeat: Infinity, ease: "easeInOut", times: [0, 0.45, 1], delay: p.delay }
-              : { duration: p.dur, repeat: Infinity, ease: "easeInOut", delay: p.delay }
-        }
+        animate={{ rotate: p.dir === -1 ? -360 : 360 }}
+        transition={{ duration: p.dur, repeat: Infinity, ease: "linear", delay: p.delay }}
       >
         <Image
           src={p.src}
@@ -488,11 +482,11 @@ export default function Home() {
   return (
     <main className="plaid-bg relative isolate min-h-dvh overflow-x-hidden">
       {/* Decoración flotante alrededor de toda la página: al abrir el sobre
-          aparecen rodajas de limón amarilla y rosa GIRANDO, tulipanes y el
-          vaso de limonada SALTANDO y el racimo de limones meciéndose. Va con
-          -z-10 (main lleva isolate) para quedar SOBRE el fondo plaid y DETRÁS
-          de todo el contenido, asomando por los bordes; no captura el clic y
-          se desvanece al cerrar el sobre. */}
+          aparecen rodajas de limón amarillas y rosas GIRANDO por los bordes,
+          en tamaños variados (algunas grandes y otras pequeñas) para dar
+          dinamismo. Va con -z-10 (main lleva isolate) para quedar SOBRE el
+          fondo plaid y DETRÁS de todo el contenido, asomando por los bordes;
+          no captura el clic y se desvanece al cerrar el sobre. */}
       <AnimatePresence>
         {open && (
           <motion.div
