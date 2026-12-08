@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { WAVY_OUTER, WAVY_INNER } from "@/components/card-frame";
@@ -25,90 +25,10 @@ function HeartSep({ className = "" }: { className?: string }) {
   );
 }
 
-/* Cuenta regresiva hasta el día del baby shower (27 dic 2026, hora local).
-   Cada número va sobre el marco de limones (disco blanco con anillo azul). */
-const TARGET_DATE = new Date(2026, 11, 27, 0, 0, 0);
-
-function useNow() {
-  const seconds = useSyncExternalStore(
-    (cb) => {
-      const id = setInterval(cb, 1000);
-      return () => clearInterval(id);
-    },
-    () => Math.floor(Date.now() / 1000),
-    () => 0,
-  );
-  return seconds === 0 ? null : seconds * 1000;
-}
-
-/* Un grupo de la cuenta: marco de limones con el número centrado en el
-   disco blanco interior (centro del anillo azul detectado al procesar la
-   imagen: 52.8% / 51.6%) y la etiqueta debajo. El tamaño de la cifra se
-   escala con el ancho del marco (unidades cqw). */
-function CountdownBadge({
-  value,
-  label,
-  sm = false,
-}: {
-  value: string;
-  label: string;
-  sm?: boolean;
-}) {
-  return (
-    <div className="flex w-[23.5%] flex-col items-center">
-      <div className="[container-type:inline-size] relative w-full scale-[1.02]">
-        <Image
-          src="/img/marco-cuenta.png"
-          alt=""
-          aria-hidden
-          width={300}
-          height={300}
-          unoptimized
-          className="h-auto w-full drop-shadow-[0_6px_12px_rgba(122,77,11,0.22)]"
-        />
-        <span
-          className="absolute -translate-x-1/2 -translate-y-1/2 font-caligrafia leading-none text-[#32326A]"
-          style={{ left: "52.8%", top: "51.6%", fontSize: "34cqw" }}
-        >
-          {value}
-        </span>
-      </div>
-      <span
-        className={`font-caligrafia mt-1 text-[#a97891] ${
-          sm ? "lg:text-[11px] xl:text-[12px]" : "text-[12px]"
-        }`}
-      >
-        {label}
-      </span>
-    </div>
-  );
-}
-
-/* Puesto de limonada acuarela: la cuenta regresiva va sobre el toldo
-   (techo, y ≈ 0–23% del dibujo) y la caja de limones en la base es un
-   enlace al documento de información. */
-/* variant "md": bloque grande bajo el sobre en móvil (w ≈ 330px).
-   variant "sm": al lado de la carta en escritorio (w 240–300px). */
-function StandInfo({
-  className = "",
-  variant = "md",
-}: {
-  className?: string;
-  variant?: "md" | "sm";
-}) {
-  const sm = variant === "sm";
-  const now = useNow();
-  let days = "--";
-  let hours = "--";
-  let minutes = "--";
-  let seconds = "--";
-  if (now !== null) {
-    const total = Math.max(0, Math.floor((TARGET_DATE.getTime() - now) / 1000));
-    days = String(Math.floor(total / 86400));
-    hours = String(Math.floor((total % 86400) / 3600)).padStart(2, "0");
-    minutes = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
-    seconds = String(total % 60).padStart(2, "0");
-  }
+/* Puesto de limonada acuarela: la caja de limones en la base es un
+   enlace al documento de información y el cuadro del salón/hora
+   abre Google Maps. */
+function StandInfo({ className = "" }: { className?: string }) {
   return (
     <div className={`pointer-events-none ${className}`}>
       <div className="relative">
@@ -158,28 +78,18 @@ function StandInfo({
             className="w-full drop-shadow-[0_8px_14px_rgba(122,77,11,0.22)]"
           />
         </motion.span>
-        {/* Cuenta regresiva sobre el toldo (techo) del puesto */}
-        <div
-          aria-hidden
-          className="absolute left-1/2 top-[11.5%] flex w-[66%] -translate-x-1/2 -translate-y-1/2 items-start justify-between"
-        >
-          <CountdownBadge value={days} label="Días" sm={sm} />
-          <CountdownBadge value={hours} label="Horas" sm={sm} />
-          <CountdownBadge value={minutes} label="Min" sm={sm} />
-          <CountdownBadge value={seconds} label="Seg" sm={sm} />
-        </div>
         {/* Cuadro con ubicación y hora: imagen con el texto ya integrado
             (cuadro-ubicacion.png, limones + flor azahar a la izquierda).
-            Ampliado (35% -> 44%) y subido (top 40% -> 36%) para que el
-            texto se lea mejor, sin cubrir el toldo ni los vasos del puesto.
-            Además es un BOTÓN: abre Google Maps, la misma dirección que el
-            pin de ubicación de la carta. */}
+            Ampliado y corrido a la derecha (44% -> 48% de ancho, centro
+            47% -> 51%): más grande y legible, sin cubrir el toldo, el
+            poste ni los vasos del puesto (verificado con simulación).
+            Además es un BOTÓN: abre Google Maps. */}
         <a
           href="https://maps.app.goo.gl/Nb9ZfN7Y5V13pWHWA?g_st=ic"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Ver la ubicación del baby shower en Google Maps (enlace externo)"
-          className="pointer-events-auto absolute left-[47%] top-[36%] z-20 w-[44%] -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none"
+          className="pointer-events-auto absolute left-[51%] top-[36%] z-20 w-[48%] -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none"
         >
           <motion.span
             className="block"
@@ -196,43 +106,29 @@ function StandInfo({
             />
           </motion.span>
         </a>
-        {/* Pin de ubicación + palabra: botón que abre Google Maps (misma
-            dirección que llevaba el pin de la carta). La palabra va justo
-            DEBAJO del cuadro de texto y ENCIMA del pin; el pin queda entre
-            las jarras y el mostrador, un poco más arriba del mostrador.
-            Palabra y pin saltan juntos (por eso la palabra vive dentro del
-            span animado) y el salto es de 5px para no rozar el cuadro
-            (el marco sólido del cuadro termina antes: su borde inferior
-            tiene sombra suave integrada). */}
+        {/* Aviso "Presione aquí" debajo del cuadro: mismo destino (Google
+            Maps). Color vino (#ad324e) muestreado de las letras del propio
+            cuadro y fuente caligráfica del sitio, a juego con el cuadro.
+            Pegado al cuadro: el borde inferior que cruza el ancho del cuadro
+            termina en el 41.2% del alto del contenedor (medido por píxeles),
+            así que el texto arranca al 41.7% para quedar a ~2px de la madera.
+            Y SALTA en bucle (-4px) para llamar la atención, rozando el cuadro
+            en el punto más alto del salto, como el letrero de Abonos. */}
         <a
           href="https://maps.app.goo.gl/Nb9ZfN7Y5V13pWHWA?g_st=ic"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Ver la ubicación del baby shower en Google Maps (enlace externo)"
-          className="pointer-events-auto absolute left-[47%] top-[55.5%] z-20 w-[13%] -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none"
+          aria-label="Presione aquí para ver la ubicación en Google Maps (enlace externo)"
+          className="pointer-events-auto absolute left-[50%] top-[41.7%] z-20 -translate-x-1/2 whitespace-nowrap focus-visible:outline-none"
         >
           <motion.span
-            className="relative block"
-            animate={{ y: [0, -5, 0] }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-            whileHover={{ scale: 1.08, rotate: -2 }}
-            whileTap={{ scale: 0.92, rotate: 1 }}
+            className="block font-caligrafia leading-tight text-[#ad324e] text-[17px] lg:text-[13px] xl:text-[15px]"
+            animate={{ y: [0, -4, 0] }}
+            transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut", times: [0, 0.45, 1] }}
+            whileHover={{ scale: 1.08, transition: { type: "spring", stiffness: 320, damping: 16 } }}
+            whileTap={{ scale: 0.92, transition: { type: "spring", stiffness: 320, damping: 16 } }}
           >
-            <span
-              className={`font-caligrafia absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap leading-tight text-[#6e3b47] ${
-                sm ? "text-[13px] xl:text-[15px]" : "text-[17px]"
-              }`}
-            >
-              Ubicación
-            </span>
-            <Image
-              src="/img/ubicacion.png"
-              alt=""
-              aria-hidden
-              width={748}
-              height={911}
-              className="w-full drop-shadow-[0_10px_18px_rgba(122,77,11,0.28)]"
-            />
+            Presione aquí
           </motion.span>
         </a>
       </div>
@@ -392,7 +288,7 @@ export default function Home() {
 
         {/* Puesto de limonada en móvil: bloque grande y legible DEBAJO de la carta
             (order-last lo manda después de la carta, que queda justo tras el sobre).
-            El mt-12 deja aire para la etiqueta "Ubicación" que cuelga del botón. */}
+            El mt-12 separa el puesto de la carta. */}
         {open && (
           <div id="puesto-movil" className="order-last mt-12 flex w-full justify-center lg:hidden">
             <StandInfo className="w-[min(86vw,380px)]" />
@@ -428,7 +324,6 @@ export default function Home() {
               la misma base que el sobre. En móvil pasa a ser un bloque grande
               debajo del sobre (ver abajo). */}
           <StandInfo
-            variant="sm"
             className="absolute bottom-0 left-full z-0 hidden ml-4 w-[240px] lg:block xl:ml-6 xl:w-[300px]"
           />
           {/* Tarjeta estilo "Ciao Bella": marco ondulado doble rosa sobre crema */}
@@ -501,9 +396,7 @@ export default function Home() {
             />
           </div>
 
-          {/* Botón de la lista de regalos. El pin de "Ubicación" se movió
-              al centro del puesto de limonada (justo debajo del cuadro con
-              el salón y la hora). */}
+          {/* Botón de la lista de regalos. */}
           <div className="mt-8 flex items-end justify-center gap-2.5">
             {/* Caja de regalos: abre la lista de regalos (enlace externo) */}
             <a
