@@ -389,7 +389,7 @@ function StandInfo({ className = "" }: { className?: string }) {
           >
             <Image
               src="/img/cuadro-ubicacion.png"
-              alt="Ubicación: Escanilla 1035, salón Gourmet torre B. Hora: 17:00"
+              alt="Ubicación: Escanilla 1035, salón Sky-Gourmet torre B. Hora: 17:00"
               width={900}
               height={535}
               className="h-auto w-full drop-shadow-[0_10px_16px_rgba(122,77,11,0.22)]"
